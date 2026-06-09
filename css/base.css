@@ -1,0 +1,215 @@
+/* =============================================================================
+   BASE.CSS — Custom Properties, Reset, Typography, Global Utilities
+   Premier Schools Exhibition
+   ============================================================================= */
+
+/* ---- Custom Properties ---- */
+:root {
+  /* Colors */
+  --clr-navy:          #0d0a2e;
+  --clr-purple-900:    #1a0a4e;
+  --clr-purple-800:    #2d1b6b;
+  --clr-purple-700:    #3d2580;
+  --clr-purple-600:    #4a2fa0;
+  --clr-purple-500:    #6c3fc5;
+  --clr-purple-400:    #8b5cf6;
+  --clr-purple-100:    #ede8ff;
+  --clr-purple-50:     #f5f0ff;
+  --clr-lilac:         #c4b5fd;
+  --clr-gold:          #f0b429;
+  --clr-gold-light:    #ffd97d;
+  --clr-white:         #ffffff;
+  --clr-off-white:     #f7f5ff;
+  --clr-text-dark:     #1a1040;
+  --clr-text-mid:      #3d2d7a;
+  --clr-text-muted:    #7060a8;
+
+  /* Gradients */
+  --gradient-hero:    linear-gradient(135deg, #0d0a2e 0%, #2d1b6b 55%, #1a0a4e 100%);
+  --gradient-section: linear-gradient(180deg, #1a0a4e 0%, #0d0a2e 100%);
+  --gradient-card:    linear-gradient(to top, rgba(13,10,46,.95) 0%, rgba(13,10,46,.4) 55%, transparent 100%);
+
+  /* Shadows */
+  --shadow-sm:   0 2px 8px  rgba(74,47,160,.12);
+  --shadow-md:   0 8px 32px rgba(74,47,160,.18);
+  --shadow-lg:   0 20px 60px rgba(13,10,46,.4);
+  --shadow-card: 0 8px 32px rgba(74,47,160,.18);
+
+  /* Spacing */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body:    'DM Sans', system-ui, -apple-system, sans-serif;
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+  --text-5xl:  3rem;
+
+  /* Border Radius */
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-out:   cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in:    cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring:cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast:   150ms;
+  --duration-normal: 300ms;
+  --duration-slow:   500ms;
+  --duration-xslow:  800ms;
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-pad: clamp(1rem, 4vw, 2rem);
+  --nav-height: 64px;
+}
+
+/* ---- Reduced Motion Override ---- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast:   0ms;
+    --duration-normal: 0ms;
+    --duration-slow:   0ms;
+    --duration-xslow:  0ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Modern CSS Reset ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--clr-text-dark);
+  background-color: var(--clr-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg, video, canvas, audio, iframe, embed, object {
+  display: block;
+  max-width: 100%;
+}
+
+img { height: auto; }
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+ul, ol { list-style: none; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+address { font-style: normal; }
+
+/* ---- Skip Link ---- */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  z-index: 9999;
+  padding: var(--space-2) var(--space-4);
+  background: var(--clr-gold);
+  color: var(--clr-navy);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: top var(--duration-normal) var(--ease-out);
+}
+.skip-link:focus {
+  top: var(--space-4);
+  outline: 3px solid var(--clr-navy);
+  outline-offset: 2px;
+}
+
+/* ---- Focus Visible ---- */
+:focus-visible {
+  outline: 3px solid var(--clr-gold);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+*:focus:not(:focus-visible) { outline: none; }
+
+/* ---- Visually Hidden (screen-reader only) ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Reveal on Scroll ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal--delay-1 { transition-delay: 100ms; }
+.reveal--delay-2 { transition-delay: 200ms; }
+.reveal--delay-3 { transition-delay: 300ms; }
+.reveal--delay-4 { transition-delay: 400ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

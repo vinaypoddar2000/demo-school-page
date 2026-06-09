@@ -1,0 +1,176 @@
+/* =============================================================================
+   RESPONSIVE.CSS — Breakpoints: 1200px, 1024px, 768px, 480px
+   ============================================================================= */
+
+/* ---- 1100px: Reduce to 3-col hero ---- */
+@media (max-width: 1100px) {
+  .hero__slide-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero__visuals { display: none; }
+  .hero__form-wrap {
+    padding-inline-start: var(--space-4);
+    padding-inline-end: var(--space-8);
+  }
+
+  .site-footer__grid {
+    grid-template-columns: auto 1fr 1fr;
+    gap: var(--space-8);
+  }
+  .site-footer__social { grid-column: 1; grid-row: 2; }
+  .site-footer__contact { grid-column: 3; }
+}
+
+/* ---- 1024px: Tablet landscape ---- */
+@media (max-width: 1024px) {
+  .trust-bar__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+  .trust-bar__item:nth-child(2n)::after { display: none; }
+
+  .attractions__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+  .attractions__visuals { justify-content: center; }
+  .diamond-grid { width: 340px; height: 340px; }
+
+  .reviews__grid { grid-template-columns: repeat(2, 1fr); }
+
+  .preschedule-banner__inner {
+    grid-template-columns: 1fr;
+  }
+  .preschedule-banner__image { height: 260px; }
+}
+
+/* ---- 768px: Tablet portrait ---- */
+@media (max-width: 768px) {
+  /* Hero: single-column */
+  .hero__slider { height: auto; min-height: 100svh; }
+  .hero__slide-inner {
+    grid-template-columns: 1fr;
+    height: auto;
+    padding-block: var(--space-16);
+  }
+  .hero__slide--main .hero__slide-inner { padding-block: var(--space-16) var(--space-8); }
+  .hero__content {
+    padding: var(--space-6) var(--space-6) 0;
+  }
+  .hero__form-wrap {
+    padding: 0 var(--space-6) var(--space-6);
+    justify-content: stretch;
+  }
+  .enquire-form { max-width: 100%; }
+
+  .hero__slide--preschedule .hero__slide-inner { grid-template-columns: 1fr; }
+  .hero__preschedule-art { display: none; }
+
+  /* School cards → horizontal scroll on mobile */
+  .school-cards__list {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: var(--space-4);
+    padding-block-end: var(--space-4);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-inline: var(--container-pad);
+    margin-inline: calc(-1 * var(--container-pad));
+  }
+  .school-cards__list::-webkit-scrollbar { display: none; }
+  .school-card {
+    flex-shrink: 0;
+    width: min(80vw, 300px);
+    aspect-ratio: 3/4;
+    scroll-snap-align: center;
+  }
+  .school-cards__pagination[hidden] { display: flex !important; }
+
+  /* preschedule */
+  .preschedule__bg-shape { display: none; }
+
+  /* Gallery */
+  .gallery__slide-inner { height: 260px; gap: var(--space-4); }
+  .gallery__viewport { margin-inline: var(--space-4); }
+
+  /* Reviews */
+  .reviews__grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Footer */
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+  .site-footer__brand { grid-column: 1 / -1; }
+  .site-footer__social { grid-column: auto; grid-row: auto; }
+}
+
+/* ---- 480px: Mobile ---- */
+@media (max-width: 480px) {
+  :root { --nav-height: 60px; }
+
+  .hero__event-meta {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .hero__event-meta-divider { display: none; }
+
+  .trust-bar__list { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .trust-badge__wreath { width: 120px; height: 78px; }
+
+  .reviews__grid { grid-template-columns: 1fr 1fr; }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .diamond-grid { width: 280px; height: 280px; }
+  .diamond-logo { width: 90px; height: 90px; }
+
+  .tab-group { flex-direction: column; }
+  .tab-btn { width: 100%; text-align: center; }
+
+  .event-promo__badge {
+    padding: var(--space-6) var(--space-8);
+  }
+  .event-promo__name { font-size: var(--text-3xl); }
+
+  .gallery__slide-inner { height: 220px; flex-direction: column; gap: var(--space-3); }
+
+  .section-title { margin-block-end: var(--space-8); }
+}
+
+/* ---- 360px: Very small phones ---- */
+@media (max-width: 360px) {
+  .trust-badge__wreath { width: 100px; height: 65px; }
+  .reviews__grid { grid-template-columns: 1fr; max-width: 300px; margin-inline: auto; }
+}
+
+/* ---- Large screens ---- */
+@media (min-width: 1400px) {
+  :root { --container-max: 1360px; }
+  .hero__content {
+    padding-inline-start: var(--space-24);
+  }
+  .hero__form-wrap {
+    padding-inline-end: var(--space-24);
+  }
+}
+
+/* ---- Print ---- */
+@media print {
+  .site-header,
+  .hero__slider .slider-controls,
+  .slider-controls__pause,
+  .marquee-track-wrap,
+  .gallery,
+  .reviews { display: none; }
+
+  .hero__slide.is-active {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+  }
+}

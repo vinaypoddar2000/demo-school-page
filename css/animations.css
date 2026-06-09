@@ -1,0 +1,93 @@
+/* =============================================================================
+   ANIMATIONS.CSS — Keyframes + animation-only rules
+   All wrapped in prefers-reduced-motion: no-preference
+   ============================================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Marquee LTR */
+  @keyframes marquee-ltr {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Marquee RTL */
+  @keyframes marquee-rtl {
+    0%   { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
+  /* Slide up entrance (vertical axis within hero) */
+  @keyframes slideUpIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Slide down entrance */
+  @keyframes slideDownIn {
+    from { opacity: 0; transform: translateY(-40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Fade in */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* Scale in */
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* Pulse glow */
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(108,63,197,0); }
+    50%       { box-shadow: 0 0 20px 8px rgba(108,63,197,.25); }
+  }
+
+  /* Diamond float */
+  @keyframes float {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50%       { transform: rotate(45deg) translateY(-8px); }
+  }
+
+  /* Hero pill float */
+  @keyframes pillFloat {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-12px); }
+  }
+
+  /* Apply float to hero pills */
+  .hero__pill--1 { animation: pillFloat 6s   ease-in-out infinite; }
+  .hero__pills--1 { animation: pillFloat 6s   ease-in-out infinite; }
+  .hero__pill--2 { animation: pillFloat 7s   ease-in-out infinite 0.5s; }
+  .hero__pill--3 { animation: pillFloat 5.5s ease-in-out infinite 1s; }
+  .hero__pill--4 { animation: pillFloat 8s   ease-in-out infinite 1.5s; }
+  .hero__pill--5 { animation: pillFloat 6.5s ease-in-out infinite 2s; }
+
+  /* Apply float to diamonds */
+  .diamond--1 { animation: float 7s ease-in-out infinite; }
+  .diamond--2 { animation: float 6s ease-in-out infinite 1s; }
+  .diamond--3 { animation: float 8s ease-in-out infinite 0.5s; }
+  .diamond--4 { animation: float 5.5s ease-in-out infinite 1.5s; }
+
+  /* Pulse on exhibition cards icon */
+  .exhibition-card:hover .exhibition-card__icon {
+    animation: scaleIn 0.3s var(--ease-spring) both;
+  }
+
+  /* Staggered trust badge entrance */
+  .trust-bar__item:nth-child(1) .trust-badge__wreath { animation: scaleIn 0.5s var(--ease-out) both; }
+  .trust-bar__item:nth-child(2) .trust-badge__wreath { animation: scaleIn 0.5s var(--ease-out) 0.1s both; }
+  .trust-bar__item:nth-child(3) .trust-badge__wreath { animation: scaleIn 0.5s var(--ease-out) 0.2s both; }
+  .trust-bar__item:nth-child(4) .trust-badge__wreath { animation: scaleIn 0.5s var(--ease-out) 0.3s both; }
+}
+
+/* Static fallback for reduced-motion: marquee track is static */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; }
+  .hero__pill    { animation: none !important; }
+  .diamond       { animation: none !important; }
+}

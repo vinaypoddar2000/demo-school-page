@@ -1,0 +1,35 @@
+.schools-marquee {
+  overflow: hidden;
+}
+
+.schools-marquee__track--left {
+  animation: marqueeLeft 25s linear infinite;
+}
+
+.schools-marquee__track--right {
+  animation: marqueeRight 25s linear infinite;
+}
+
+@keyframes marqueeLeft {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+
+}
+
+@keyframes marqueeRight {
+
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+
+}

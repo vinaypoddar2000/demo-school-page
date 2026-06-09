@@ -1,0 +1,30 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+}
+
+.hero__slider {
+  position: relative;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__slide--enter-x {
+  transform: translateX(100%);
+}
+
+.hero__slide--enter-y {
+  transform: translateY(100%);
+}
+
+.hero__slide--active {
+  transform: translate(0);
+}
+
+.hero__controls {
+  position: absolute;
+  bottom: 2rem;
+}
